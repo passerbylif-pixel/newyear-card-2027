@@ -31,12 +31,10 @@
 @keyframes mouthGlow{from{filter:blur(8px) brightness(.9);transform:translateX(-50%) scale(.92)}to{filter:blur(11px) brightness(1.3);transform:translateX(-50%) scale(1.16)}}
 .credits{position:relative;justify-content:flex-start;padding-top:clamp(104px,14svh,150px);padding-bottom:52px;background:radial-gradient(ellipse at 50% 45%,#65414a 0,#38252d 50%,#21161d 100%);overflow:hidden}
 .credits:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#e5b66a24,transparent 55%);pointer-events:none}
-.credit-content{width:100%;display:flex;flex-direction:column;align-items:center;animation:riseIn 1.15s cubic-bezier(.2,.75,.2,1) both}
-@keyframes riseIn{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:translateY(0)}}
+.credit-content{width:100%;display:flex;flex-direction:column;align-items:center}
 .credits .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.3em}.credits h2{font-family:serif;font-size:clamp(42px,11vw,70px);font-weight:500;line-height:1.25;color:#fff0d1;margin:12px 0 24px;text-shadow:0 2px 24px #140b2080}
-.credit-window{height:clamp(230px,34svh,290px);overflow:hidden;mask-image:linear-gradient(transparent,#000 13%,#000 84%,transparent);width:100%;max-width:470px}
-.credit-loop{display:flex;flex-direction:column;will-change:transform;animation:creditsLoop 24s linear infinite}.credit-roll{flex:0 0 auto}.credit-roll p{font-family:serif;font-size:clamp(15px,3.8vw,18px);line-height:2.2;letter-spacing:.035em;color:#f0e0d4;margin:0}
-@keyframes creditsLoop{to{transform:translateY(-50%)}}
+.credit-window{width:100%;max-width:470px}
+.credit-roll p{font-family:serif;font-size:clamp(15px,3.8vw,18px);line-height:2.2;letter-spacing:.035em;color:#f0e0d4;margin:0}
 .skip{margin-top:12px}
 .gallery{background:linear-gradient(155deg,#f7eddf 0%,#efe0cd 54%,#e2ceb8 100%);color:var(--ink);padding:76px 0 24px;justify-content:flex-start}
 .gallery-head{width:min(100% - 40px,760px);display:flex;justify-content:space-between;align-items:end;margin:0 auto 16px;text-align:left}.gallery-head small{color:#987e69;letter-spacing:.16em;font-size:10px}.gallery-head h2{font-family:serif;font-weight:500;font-size:27px;margin:4px 0 0;color:#4b3033}.counter{font-variant-numeric:tabular-nums;color:#8d6d5a;font-size:13px}
@@ -57,10 +55,9 @@
 .endnote{text-align:center;color:#927d6c;font-size:10px;margin:17px 0 0}.hidden{display:none!important}
 @media(min-width:700px){.gallery{padding-top:82px}.memory-card{padding:22px}.slide{flex-basis:70%;padding:0 12px}.pouch-wrap{width:300px}}
 @media(max-width:600px){.pouch{filter:none}.pouch img{filter:drop-shadow(0 14px 18px #08061177)}}
-@media(max-width:600px){.credits{padding-top:max(88px,calc(env(safe-area-inset-top) + 64px));padding-bottom:max(24px,env(safe-area-inset-bottom));overflow-y:auto}.credit-window{height:clamp(200px,34svh,260px);mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)}}
-.editing .pouch,.editing .pouch:before,.editing .pouch:after,.editing .credit-content,.editing .credit-loop{animation:none!important}
+@media(max-width:600px){.credits{padding-top:max(88px,calc(env(safe-area-inset-top) + 64px));padding-bottom:max(24px,env(safe-area-inset-bottom));overflow-y:auto}}
+.editing .pouch,.editing .pouch:before,.editing .pouch:after{animation:none!important}
 .editing .pouch{transform:rotate(0) scale(1)!important}.editing .pouch img{transform:none!important;transition:none!important}.editing .pouch:before,.editing .pouch:after{transition:none!important}
-.editing .credit-content{opacity:1!important;transform:none!important}.editing .credit-loop{transform:none!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
@@ -75,9 +72,9 @@
 </section>
 <section class="screen credits" id="credits"><div class="credit-content">
  <div class="eyebrow" data-textkey="creditEyebrow">HAPPY NEW YEAR</div><h2 data-textkey="creditTitle">새해 복<br>많이 받아!</h2>
- <div class="credit-window"><div class="credit-loop" id="creditLoop"><div class="credit-roll" id="creditRoll">
+ <div class="credit-window"><div class="credit-roll" id="creditRoll">
   <p data-textkey="credit1">2026년, 정말 고생 많았어.</p><p data-textkey="credit2">수많은 순간을 지나 여기까지 온 너에게</p><p data-textkey="credit3">작은 박수를 보내.</p><p data-textkey="credit4">2027년에는 웃을 일이 더 많고</p><p data-textkey="credit5">바라는 일들이 하나씩 이루어지길.</p><p data-textkey="credit6">올해도 잘 부탁해!</p>
- </div></div></div><button class="toolbtn skip" id="showCard" data-textkey="showCard">추억 카드 보기 ↓</button>
+ </div></div><button class="toolbtn skip" id="showCard" data-textkey="showCard">추억 카드 보기 ↓</button>
 </div></section>
 <section class="screen gallery" id="gallery">
  <div class="gallery-head"><div><small data-textkey="galleryEyebrow">OUR LITTLE ARCHIVE</small><h2 data-textkey="galleryTitle">너에게 전하는 이야기</h2></div><div class="counter"><b id="currentNum">01</b> / 07</div></div>
@@ -105,13 +102,12 @@ function render(){
  track.innerHTML=data.map((d,i)=>`<article class="slide"><div class="memory-card"><div class="memory-photo">${d.images.length?`<div class="photo-stage">${d.images.map((src,j)=>`<img src="${src}" alt="구역 ${i+1} 사진 ${j+1}" class="${j===0?'active':''}">`).join('')}</div>`:`<div class="photo-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>사진을 추가해 주세요</span></div>`}<button class="photo-edit" data-upload="${i}">사진 추가</button>${d.images.length?`<button class="photo-clear" data-clear="${i}">사진 전체 삭제</button><span class="photo-count">${d.images.length} / 7</span>`:''}</div><h3 class="memory-title editable" data-field="title" data-index="${i}" contenteditable="${editing&&!readOnly}">${esc(d.title)}</h3><p class="memory-text editable" data-field="text" data-index="${i}" contenteditable="${editing&&!readOnly}">${esc(d.text)}</p>${editing&&!readOnly?'<div class="edit-note">사진 · 날짜 · 글자를 눌러 수정 · 소개는 2~3줄 권장 · 사진 최대 7장</div>':''}</div></article>`).join('');data.forEach((d,i)=>{const photo=track.querySelectorAll('.memory-photo')[i];const date=document.createElement('span');date.className='memory-date editable';date.dataset.field='date';date.dataset.index=String(i);date.contentEditable=editing&&!readOnly?'true':'false';date.textContent=d.date;photo.prepend(date)});
  $('#dots').innerHTML=data.map((_,i)=>`<button class="dot ${i===index?'on':''}" data-go="${i}" aria-label="${i+1}번 구역"></button>`).join('');
  document.querySelectorAll('[data-textkey]').forEach(el=>{const k=el.dataset.textkey;if(texts[k]!==undefined)el.innerHTML=esc(texts[k]).replace(/\n/g,'<br>');el.contentEditable=editing&&!readOnly?'true':'false';el.classList.toggle('editable',editing&&!readOnly)});
- const roll=$('#creditRoll'),loop=$('#creditLoop');loop.querySelector('.credit-roll-copy')?.remove();const copy=roll.cloneNode(true);copy.removeAttribute('id');copy.classList.add('credit-roll-copy');copy.setAttribute('aria-hidden','true');copy.querySelectorAll('[data-textkey]').forEach(el=>el.removeAttribute('data-textkey'));loop.append(copy);
  updateSlide();startImageTimer();
 }
 function updateSlide(){const step=window.matchMedia('(min-width:700px)').matches?70:76;const inset=(100-step)/2;track.style.transform='translateX(calc('+inset+'% - '+(index*step)+'%))';$('#currentNum').textContent=String(index+1).padStart(2,'0');document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===index));document.querySelectorAll('.slide').forEach((s,i)=>{s.classList.toggle('active',i===index);s.setAttribute('aria-hidden',String(i!==index))});$('#prev').disabled=index===0;$('#next').disabled=index===6;imageIndex=0;showCurrentImage()}
 window.addEventListener('resize',updateSlide);
 function go(n){index=Math.max(0,Math.min(6,n));updateSlide()}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('#'+id).classList.add('active');if(id==='credits'){$('#creditLoop').style.animation='none';void $('#creditLoop').offsetHeight;$('#creditLoop').style.animation='';document.querySelector('.credit-content').style.animation='none';void document.querySelector('.credit-content').offsetHeight;document.querySelector('.credit-content').style.animation=''}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('#'+id).classList.add('active');if(id==='credits')$('#credits').scrollTop=0}
 function showCurrentImage(){const imgs=track.querySelectorAll('.slide')[index]?.querySelectorAll('.photo-stage img')||[];imgs.forEach((im,j)=>im.classList.toggle('active',j===imageIndex));}
 function startImageTimer(){clearInterval(imageTimer);if(editing)return;imageTimer=setInterval(()=>{const count=data[index]?.images.length||0;if(count>1){imageIndex=(imageIndex+1)%count;showCurrentImage()}},3000)}
 $('#openPouch').onclick=()=>{const p=$('#pouch');p.classList.add('open');$('#intro').classList.add('opening');$('#openPouch').disabled=true;setTimeout(()=>{show('credits');p.classList.remove('open');$('#intro').classList.remove('opening');$('#openPouch').disabled=false},3900)};
