@@ -57,6 +57,9 @@
 .endnote{text-align:center;color:#927d6c;font-size:10px;margin:17px 0 0}.hidden{display:none!important}
 @media(min-width:700px){.gallery{padding-top:82px}.memory-card{padding:22px}.slide{flex-basis:70%;padding:0 12px}.pouch-wrap{width:300px}}
 @media(max-width:600px){.pouch{filter:none}.pouch img{filter:drop-shadow(0 14px 18px #08061177)}}
+.editing .pouch,.editing .pouch:before,.editing .pouch:after,.editing .credit-content,.editing .credit-roll{animation:none!important}
+.editing .pouch{transform:rotate(0) scale(1)!important}.editing .pouch img{transform:none!important;transition:none!important}.editing .pouch:before,.editing .pouch:after{transition:none!important}
+.editing .credit-content{opacity:1!important;transform:none!important}.editing .credit-roll{transform:translateY(0)!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
@@ -104,7 +107,7 @@ window.addEventListener('resize',updateSlide);
 function go(n){index=Math.max(0,Math.min(6,n));updateSlide()}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('#'+id).classList.add('active');if(id==='credits'){$('#creditRoll').style.animation='none';void $('#creditRoll').offsetHeight;$('#creditRoll').style.animation='';document.querySelector('.credit-content').style.animation='none';void document.querySelector('.credit-content').offsetHeight;document.querySelector('.credit-content').style.animation=''}}
 function showCurrentImage(){const imgs=track.querySelectorAll('.slide')[index]?.querySelectorAll('.photo-stage img')||[];imgs.forEach((im,j)=>im.classList.toggle('active',j===imageIndex));}
-function startImageTimer(){clearInterval(imageTimer);imageTimer=setInterval(()=>{const count=data[index]?.images.length||0;if(count>1){imageIndex=(imageIndex+1)%count;showCurrentImage()}},3000)}
+function startImageTimer(){clearInterval(imageTimer);if(editing)return;imageTimer=setInterval(()=>{const count=data[index]?.images.length||0;if(count>1){imageIndex=(imageIndex+1)%count;showCurrentImage()}},3000)}
 $('#openPouch').onclick=()=>{const p=$('#pouch');p.classList.add('open');$('#intro').classList.add('opening');$('#openPouch').disabled=true;setTimeout(()=>{show('credits');p.classList.remove('open');$('#intro').classList.remove('opening');$('#openPouch').disabled=false},3900)};
 $('#showCard').onclick=()=>show('gallery');$('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);$('#dots').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
 let startX=0;$('#carousel').addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});$('#carousel').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)go(index+(dx<0?1:-1))},{passive:true});
