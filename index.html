@@ -57,7 +57,7 @@
 .endnote{text-align:center;color:#927d6c;font-size:10px;margin:17px 0 0}.hidden{display:none!important}
 @media(min-width:700px){.gallery{padding-top:82px}.memory-card{padding:22px}.slide{flex-basis:70%;padding:0 12px}.pouch-wrap{width:300px}}
 @media(max-width:600px){.pouch{filter:none}.pouch img{filter:drop-shadow(0 14px 18px #08061177)}}
-@media(max-width:600px){.credits{padding-top:max(88px,calc(env(safe-area-inset-top) + 64px));padding-bottom:max(24px,env(safe-area-inset-bottom));overflow-y:auto}.credit-window{height:clamp(200px,34svh,260px)}.credit-roll{animation:mobileRoll 17s linear forwards}@keyframes mobileRoll{from{transform:translateY(0)}to{transform:translateY(-110%)}}}
+@media(max-width:600px){.credits{padding-top:max(88px,calc(env(safe-area-inset-top) + 64px));padding-bottom:max(24px,env(safe-area-inset-bottom));overflow-y:auto}.credit-window{height:clamp(200px,34svh,260px);mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)}.credit-roll{animation:mobileRoll 17s linear forwards}@keyframes mobileRoll{from{transform:translateY(0)}to{transform:translateY(-110%)}}}
 .editing .pouch,.editing .pouch:before,.editing .pouch:after,.editing .credit-content,.editing .credit-roll{animation:none!important}
 .editing .pouch{transform:rotate(0) scale(1)!important}.editing .pouch img{transform:none!important;transition:none!important}.editing .pouch:before,.editing .pouch:after{transition:none!important}
 .editing .credit-content{opacity:1!important;transform:none!important}.editing .credit-roll{transform:translateY(0)!important}
